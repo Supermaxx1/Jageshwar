@@ -1,516 +1,210 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Jageshwer Vishwakarma — whoami</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jageshwer Vishwakarma | Aspiring SOC Analyst & Builder</title>
+<meta name="description" content="B.Tech CSE (Data Science) graduate building toward a SOC Analyst role. Founder of MyDroneKart. Builder of robots, drones, IoT platforms and apps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bg:#050706;
-  --bg-soft:#0a0f0c;
-  --card:#0c120e;
-  --card-hover:#101710;
-  --line:#1a2b20;
-  --line-bright:#254433;
-  --green:#39ff9c;
-  --green-dim:#1f8c58;
-  --green-glow:#7effc4;
-  --amber:#ffb02e;
-  --red:#ff4d4d;
-  --ink:#c9f5da;
-  --ink-dim:#6f9782;
-  --muted:#3d5748;
-  --mono:'JetBrains Mono',monospace;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--ink);font-family:var(--mono);line-height:1.7;font-size:15px;overflow-x:hidden;position:relative;}
-
-/* CRT scanline + vignette overlay */
-body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:200;
-  background:repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 1px, transparent 1px, transparent 3px);
-  mix-blend-mode:overlay;
-}
-body::after{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:199;
-  background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
-}
-#matrix{position:fixed;inset:0;z-index:0;opacity:0.14;pointer-events:none;}
-.page{position:relative;z-index:1;}
-::selection{background:var(--green);color:#04120a;}
-
-/* ---------- NAV ---------- */
-nav{position:sticky;top:0;background:rgba(5,7,6,0.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:16px 40px;display:flex;justify-content:space-between;align-items:center;z-index:100;font-size:13px;}
-.logo{color:var(--green);letter-spacing:0.02em;}
-.logo::before{content:'> ';color:var(--muted);}
-.logo .cursor{display:inline-block;width:8px;height:14px;background:var(--green);margin-left:4px;animation:blink 1s steps(1) infinite;vertical-align:middle;}
-@keyframes blink{50%{opacity:0;}}
-.nav-links{display:flex;gap:26px;align-items:center;}
-.nav-links a{color:var(--ink-dim);text-decoration:none;transition:color 0.2s;}
-.nav-links a::before{content:'./';color:var(--muted);}
-.nav-links a:hover{color:var(--green-glow);text-shadow:0 0 8px rgba(57,255,156,0.5);}
-.nav-status{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--green);letter-spacing:0.03em;border:1px solid var(--line-bright);padding:5px 10px;background:rgba(57,255,156,0.05);}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.6s infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
-
-/* ---------- HERO ---------- */
-.hero{position:relative;padding:70px 40px 60px;max-width:1150px;margin:0 auto;}
-.term-window{border:1px solid var(--line-bright);background:var(--card);box-shadow:0 0 40px rgba(57,255,156,0.05), inset 0 0 60px rgba(57,255,156,0.02);}
-.term-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg-soft);}
-.term-dot{width:9px;height:9px;border-radius:50%;background:var(--muted);}
-.term-bar span.label{margin-left:10px;color:var(--muted);font-size:11px;letter-spacing:0.04em;}
-.term-body{padding:34px 36px 40px;}
-.term-line{color:var(--ink-dim);font-size:13.5px;margin-bottom:6px;}
-.term-line .prompt{color:var(--green);}
-.term-line .path{color:var(--amber);}
-#bootLog{min-height:150px;font-size:13.5px;color:var(--ink-dim);white-space:pre-wrap;}
-#bootLog .ok{color:var(--green);}
-#bootLog .warn{color:var(--amber);}
-.hero-name{font-size:44px;font-weight:700;color:var(--ink);margin:22px 0 6px;letter-spacing:-0.01em;position:relative;display:inline-block;}
-.hero-name .glitch-layer{position:absolute;top:0;left:0;width:100%;overflow:hidden;opacity:0;}
-.hero-name:hover .glitch-layer{opacity:1;}
-.hero-name .glitch-layer.g1{color:var(--red);animation:glitch1 0.35s steps(2) infinite;clip-path:inset(0 0 55% 0);}
-.hero-name .glitch-layer.g2{color:var(--green-glow);animation:glitch2 0.3s steps(2) infinite;clip-path:inset(55% 0 0 0);}
-@keyframes glitch1{0%{transform:translate(0,0);}50%{transform:translate(-3px,1px);}100%{transform:translate(2px,-1px);}}
-@keyframes glitch2{0%{transform:translate(0,0);}50%{transform:translate(3px,-1px);}100%{transform:translate(-2px,1px);}}
-.hero-role{font-size:15px;color:var(--green);margin-bottom:20px;}
-.hero-role .blink-cur{display:inline-block;width:8px;height:15px;background:var(--green);margin-left:3px;animation:blink 1s steps(1) infinite;vertical-align:middle;}
-.hero .bio{color:var(--ink-dim);max-width:640px;margin-bottom:30px;font-size:13.5px;line-height:1.85;}
-.hero .bio b{color:var(--ink);font-weight:600;}
-.btn-row{display:flex;gap:14px;flex-wrap:wrap;}
-.btn{padding:11px 22px;font-size:12.5px;letter-spacing:0.03em;font-weight:500;cursor:pointer;text-decoration:none;border:1px solid var(--line-bright);transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;}
-.btn-primary{background:var(--green);color:#04120a;border-color:var(--green);}
-.btn-primary:hover{background:var(--green-glow);box-shadow:0 0 20px rgba(57,255,156,0.4);}
-.btn-outline{background:transparent;color:var(--ink);}
-.btn-outline:hover{border-color:var(--green);color:var(--green-glow);box-shadow:0 0 14px rgba(57,255,156,0.15);}
-
-/* ---------- SECTION SHELL ---------- */
-section{padding:64px 40px;max-width:1150px;margin:0 auto;}
-.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:38px;}
-.sec-cmd{color:var(--green);font-size:13px;}
-.sec-cmd .p{color:var(--muted);}
-.sec-title{color:var(--ink);font-size:15px;letter-spacing:0.03em;text-transform:uppercase;}
-.sec-line{flex:1;height:1px;background:var(--line);}
-.sec-note{color:var(--ink-dim);font-size:12.5px;margin-top:-24px;margin-bottom:32px;}
-.sec-note .p{color:var(--muted);}
-
-/* ---------- TRACK / SOC ---------- */
-.pivot{border:1px solid var(--line-bright);background:var(--card);padding:36px;position:relative;}
-.pivot::before{content:'[ SECURE ]';position:absolute;top:-1px;right:16px;background:var(--card);color:var(--green);font-size:10px;padding:2px 8px;border:1px solid var(--line-bright);border-top:none;letter-spacing:0.06em;}
-.pivot-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
-.pivot h3{color:var(--ink);font-size:16px;margin-bottom:12px;}
-.pivot h3::before{content:'# ';color:var(--muted);}
-.pivot p{color:var(--ink-dim);font-size:13px;margin-bottom:12px;}
-.track-list{display:flex;flex-direction:column;}
-.track-item{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);}
-.track-item:last-child{border-bottom:none;}
-.track-mark{color:var(--green);font-size:12px;flex-shrink:0;padding-top:2px;}
-.track-item div h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px;}
-.track-item div p{font-size:12px;color:var(--muted);margin:0;}
-.progress-row{display:flex;align-items:center;gap:10px;margin-top:4px;}
-.progress-bar{flex:1;height:5px;background:var(--line);position:relative;overflow:hidden;}
-.progress-fill{position:absolute;left:0;top:0;height:100%;background:var(--green);box-shadow:0 0 8px var(--green);}
-.progress-pct{font-size:10px;color:var(--green-dim);width:34px;text-align:right;}
-
-/* ---------- SKILLS ---------- */
-.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
-.skill-card{background:var(--card);padding:24px 20px;transition:background 0.2s;}
-.skill-card:hover{background:var(--card-hover);}
-.skill-card h3{font-size:11px;color:var(--green);font-weight:600;margin-bottom:14px;letter-spacing:0.06em;}
-.skill-card h3::before{content:'$ ';color:var(--muted);}
-.tags{display:flex;flex-wrap:wrap;gap:7px 0;}
-.tag{color:var(--ink-dim);font-size:12px;}
-.tag::before{content:'▸ ';color:var(--muted);}
-.tag{width:100%;}
-
-/* ---------- PROJECTS ---------- */
-.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
-.proj-card{background:var(--card);padding:28px;transition:background 0.2s;position:relative;}
-.proj-card:hover{background:var(--card-hover);}
-.proj-card.featured{grid-column:span 2;}
-.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;gap:12px;}
-.proj-file{color:var(--muted);font-size:11px;}
-.status-pill{font-size:10px;letter-spacing:0.04em;padding:3px 9px;white-space:nowrap;border:1px solid;flex-shrink:0;}
-.status-live{color:var(--green);border-color:var(--green-dim);background:rgba(57,255,156,0.06);}
-.status-dev{color:var(--amber);border-color:#8a6318;background:rgba(255,176,46,0.06);}
-.status-field{color:var(--ink-dim);border-color:var(--line-bright);background:rgba(111,151,130,0.06);}
-.proj-card h3{color:var(--ink);font-size:16px;font-weight:600;margin-bottom:10px;}
-.proj-card p{font-size:13px;color:var(--ink-dim);margin-bottom:14px;line-height:1.75;}
-.proj-update{font-size:11.5px;color:var(--green);background:rgba(57,255,156,0.04);border-left:2px solid var(--green-dim);padding:8px 12px;margin-bottom:14px;line-height:1.7;}
-.proj-update b{color:var(--green-glow);}
-.proj-update::before{content:'>> ';color:var(--muted);}
-.spec-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
-.spec{font-size:10.5px;color:var(--muted);border:1px solid var(--line);padding:3px 8px;}
-.proj-links{display:flex;gap:16px;}
-.proj-link{font-size:12px;color:var(--ink-dim);text-decoration:none;border-bottom:1px dashed var(--line-bright);padding-bottom:2px;transition:all 0.2s;}
-.proj-link:hover{color:var(--green-glow);border-color:var(--green);}
-.mode-pills{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
-.mode-pill{font-size:10.5px;padding:5px 11px;border:1px solid var(--line-bright);color:var(--ink-dim);}
-
-/* ---------- CERT / AWARDS ---------- */
-.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:1px;}
-.cert-card{background:var(--card);padding:20px;}
-.cert-card h3{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px;}
-.cert-card h3::before{content:'✓ ';color:var(--green);}
-.cert-card p{font-size:11.5px;color:var(--muted);}
-.awards-list{display:flex;flex-direction:column;background:var(--line);gap:1px;border:1px solid var(--line);margin-top:1px;}
-.award-item{background:var(--card);padding:16px 20px;display:flex;align-items:center;gap:16px;}
-.award-medal{font-size:11px;color:var(--amber);flex-shrink:0;width:44px;}
-.award-item h3{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px;}
-.award-item p{font-size:11.5px;color:var(--muted);}
-
-/* ---------- CONTACT ---------- */
-.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
-.contact-info{background:var(--card);padding:40px;}
-.contact-info h3{color:var(--ink);font-size:18px;margin-bottom:14px;}
-.contact-info h3::before{content:'$ ';color:var(--green);}
-.contact-info p{color:var(--ink-dim);font-size:13px;margin-bottom:26px;}
-.contact-links{display:flex;flex-direction:column;gap:13px;}
-.contact-link{color:var(--ink);font-size:13px;text-decoration:none;display:flex;align-items:center;gap:10px;transition:color 0.2s;}
-.contact-link:hover{color:var(--green-glow);}
-.contact-link span{color:var(--muted);font-size:11px;width:16px;}
-.contact-form{background:var(--card);padding:40px;}
-.contact-grid{display:grid;gap:13px;}
-input,textarea{width:100%;background:var(--bg-soft);border:1px solid var(--line);border-radius:0;padding:11px 13px;color:var(--ink);font-size:13px;font-family:var(--mono);outline:none;transition:border-color 0.2s;}
-textarea{min-height:100px;resize:none;}
-input::placeholder,textarea::placeholder{color:var(--muted);}
-input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 10px rgba(57,255,156,0.15);}
-.send-btn{padding:12px;background:var(--green);color:#04120a;border:none;border-radius:0;font-size:12.5px;font-family:var(--mono);letter-spacing:0.04em;font-weight:700;cursor:pointer;transition:all 0.2s;text-transform:uppercase;}
-.send-btn:hover{background:var(--green-glow);box-shadow:0 0 20px rgba(57,255,156,0.35);}
-
-footer{text-align:center;padding:32px;color:var(--muted);font-size:11.5px;border-top:1px solid var(--line);}
-footer .p{color:var(--green-dim);}
-
-.reveal{opacity:0;transform:translateY(14px);transition:opacity 0.5s ease, transform 0.5s ease;}
-.reveal.in{opacity:1;transform:translateY(0);}
-
-@media(max-width:860px){
-  .hero{padding:50px 18px 30px;}
-  .term-body{padding:22px 18px 28px;}
-  .hero-name{font-size:28px;}
-  nav{padding:12px 18px;}
-  .nav-links{gap:14px;font-size:12px;}
-  .nav-status{display:none;}
-  section{padding:44px 18px;}
-  .skills-grid{grid-template-columns:1fr 1fr;}
-  .pivot{padding:22px;}
-  .pivot-grid{grid-template-columns:1fr;gap:26px;}
-  .projects-grid{grid-template-columns:1fr;}
-  .proj-card.featured{grid-column:span 1;}
-  .cert-grid{grid-template-columns:1fr;}
-  .contact-wrap{grid-template-columns:1fr;}
-  .contact-info,.contact-form{padding:24px;}
-}
+:root{--bg:#07080f;--s:rgba(255,255,255,.04);--s2:rgba(255,255,255,.08);--ink:#f2f4fb;--mute:#9aa3b8;--line:rgba(255,255,255,.1);--a:#7c6cff;--b:#22d3ee;--g:linear-gradient(120deg,#8b7bff,#22d3ee);--ok:#34d399;--warn:#fbbf24}
+[data-theme=light]{--bg:#f6f7fb;--s:rgba(255,255,255,.8);--s2:#fff;--ink:#0e1222;--mute:#5a6378;--line:rgba(14,18,34,.12);--a:#5b4bf0;--b:#0891b2;--g:linear-gradient(120deg,#5b4bf0,#0891b2);--ok:#0f8a5f;--warn:#b45309}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;line-height:1.65;overflow-x:hidden;transition:background .3s}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;z-index:-1;background:radial-gradient(40% 50% at 25% 30%,rgba(124,108,255,.35),transparent 70%),radial-gradient(35% 45% at 75% 20%,rgba(34,211,238,.22),transparent 70%);filter:blur(30px);pointer-events:none}
+[data-theme=light] body::before{opacity:.45}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:14px;z-index:20;max-width:860px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 22px;background:var(--s);border:1px solid var(--line);border-radius:99px;backdrop-filter:blur(16px)}
+nav b{font-weight:700;font-size:15px}
+nav .l{display:flex;gap:22px;font-size:13.5px;font-weight:500}
+nav .l a{text-decoration:none;color:var(--mute)}
+nav .l a:hover{color:var(--ink)}
+.r{display:flex;gap:8px;align-items:center}
+.tg{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--s2);color:var(--ink);cursor:pointer;font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ok);border:1px solid var(--line);background:var(--s);padding:7px 14px;border-radius:99px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px transparent}}
+.hero{padding:84px 0 40px;text-align:center}
+.hero .pill{margin-bottom:26px}
+h1{font-size:clamp(40px,7.5vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin:20px auto 0;font-size:clamp(17px,2.2vw,22px);font-weight:500;color:var(--mute)}
+.lead{margin:20px auto 0;max-width:680px;color:var(--mute);font-size:15.5px}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{padding:13px 24px;border-radius:99px;font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--s);color:var(--ink);cursor:pointer;font-family:inherit;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a)}
+.btn.p{background:var(--g);border:0;color:#fff;box-shadow:0 10px 30px -10px var(--a)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px;text-align:left}
+.c{position:relative;background:var(--s);border:1px solid var(--line);border-radius:22px;padding:24px;overflow:hidden;transition:border-color .25s}
+.c::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(124,108,255,.18),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.c:hover{border-color:rgba(124,108,255,.5)}
+.c:hover::before{opacity:1}
+.n{font-size:38px;font-weight:800;letter-spacing:-.03em}
+.k{font-size:13px;color:var(--mute);margin-top:2px}
+.s2{grid-column:span 2}.s4{grid-column:span 4}
+.c h3{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.c p{font-size:14px;color:var(--mute);margin-top:8px}
+section{padding:80px 0 0}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;font-weight:800;line-height:1.1}
+.sub{color:var(--mute);margin:12px 0 32px;max-width:620px;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--s2);border:1px solid var(--line);color:var(--mute);margin:0 6px 6px 0}
+.st{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.st.live{color:var(--ok)}.st.dev{color:var(--warn)}.st.info{color:var(--b)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps .c span{font-size:12px;color:var(--mute);font-weight:600}
+.steps .c h3{margin:6px 0 8px;font-size:16px}
+.steps .c .st{display:inline-block;margin-top:12px}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.f button{padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--s);color:var(--mute);font:600 13px Sora,sans-serif;cursor:pointer}
+.f button.on{background:var(--g);color:#fff;border-color:transparent}
+#pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#pg .c{display:flex;flex-direction:column}
+#pg .c.big{grid-column:span 2}
+#pg .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+#pg .up{font-size:13px;background:var(--s2);border-radius:12px;padding:10px 12px;margin:0 0 14px;color:var(--ink)}
+#pg .up b{color:var(--b)}
+#pg .tg2{margin-top:auto}
+#pg a{font-size:13px;font-weight:600;color:var(--b);margin-right:16px;text-decoration:none}
+.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sk h3{font-size:14px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row{padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0;padding-bottom:0}
+.row b{display:block;font-size:14.5px;font-weight:600}
+.row span{font-size:13px;color:var(--mute)}
+.c h4{font-size:13px;color:var(--b);margin-bottom:10px;font-weight:700}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:600}
+.ln span{color:var(--mute);font-weight:500}
+.ln:hover{color:var(--b)}
+form{display:grid;gap:10px}
+input,textarea{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--s2);color:var(--ink);font:14px Sora,sans-serif}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--a);outline-offset:0}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--mute);font-size:13px}
+@media(max-width:920px){nav .l{display:none}.bento,.steps,.sk{grid-template-columns:1fr 1fr}.s4{grid-column:span 2}#pg{grid-template-columns:1fr 1fr}#pg .c.big{grid-column:span 2}.two,.ct{grid-template-columns:1fr}}
+@media(max-width:600px){.w{padding:0 16px}.bento,.steps,.sk,#pg{grid-template-columns:1fr}.s2,.s4,#pg .c.big{grid-column:auto}nav .pill{display:none}.hero{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="matrix"></canvas>
-<div class="page">
+<nav><b>JV<span class="gt">.</span></b>
+<div class="l"><a href="#security">Security</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#wins">Achievements</a><a href="#contact">Contact</a></div>
+<div class="r"><span class="pill"><i></i>Open to work</span><button class="tg" id="tg" aria-label="Toggle light or dark theme">☀</button></div></nav>
 
-<nav>
-  <div class="logo">jvishwakarma<span class="cursor"></span></div>
-  <div class="nav-links">
-    <a href="#about">about</a>
-    <a href="#pivot">track</a>
-    <a href="#projects">work</a>
-    <a href="#contact">contact</a>
-  </div>
-  <div class="nav-status"><span class="dot"></span> STATUS: OPEN_TO_WORK</div>
-</nav>
+<main class="w">
+<div class="hero">
+<span class="pill"><i></i>Available for SOC, security and software roles</span>
+<h1>Jageshwer<br><span class="gt">Vishwakarma</span></h1>
+<p class="role">Aspiring SOC Analyst · Hardware + Software Builder</p>
+<p class="lead">B.Tech CSE (Data Science) graduate from Sarala Birla University, Ranchi, building toward a SOC Analyst role through Security+, SIEM tooling and TryHackMe labs. Building drones, a self-funded humanoid robot and live IoT platforms showed me where the hardware-software boundary breaks, and that pulled me toward defending it.</p>
+<div class="btns"><a class="btn p" href="Jageshwer_Vishwakarma_Resume.pdf" download>Download resume</a><a class="btn" href="https://github.com/Jageshwar01" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/Jageshwer-380b2b257/" target="_blank" rel="noopener">LinkedIn</a></div>
 
-<div class="hero" id="about">
-  <div class="term-window">
-    <div class="term-bar">
-      <div class="term-dot" style="background:#ff5f56;"></div>
-      <div class="term-dot" style="background:#ffbd2e;"></div>
-      <div class="term-dot" style="background:#27c93f;"></div>
-      <span class="label">jageshwer@soc-training: ~</span>
-    </div>
-    <div class="term-body">
-      <div class="term-line"><span class="prompt">$</span> whoami</div>
-      <div id="bootLog"></div>
-      <div class="hero-name" id="heroName">
-        Jageshwer Vishwakarma
-        <span class="glitch-layer g1" aria-hidden="true">Jageshwer Vishwakarma</span>
-        <span class="glitch-layer g2" aria-hidden="true">Jageshwer Vishwakarma</span>
-      </div>
-      <div class="hero-role">Cybersecurity — Aspiring SOC Analyst<span class="blink-cur"></span></div>
-      <p class="bio">B.Tech CSE (Data Science) graduate, Sarala Birla University, Ranchi, building toward a SOC Analyst role — CompTIA Security+, SIEM tooling, and hands-on TryHackMe labs. I come to security through hardware and systems: years of building autonomous drones, a self-funded humanoid robot, and live IoT platforms taught me exactly where the hardware-software boundary breaks, which is what pulled me toward defending it. Prior grounding in Zero Trust architecture, VLAN segmentation, and DNS/ACL filtering from a Cisco Networking Academy internship. National-level Air Rifle shooter with a gold medal.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="Jageshwer_Vishwakarma_Resume.pdf" download>↓ download_resume.pdf</a>
-        <a class="btn btn-outline" href="https://github.com/Jageshwar01" target="_blank">github://Jageshwar01</a>
-        <a class="btn btn-outline" href="https://linkedin.com/in/Jageshwer-380b2b257/" target="_blank">linkedin://jageshwar</a>
-      </div>
-    </div>
-  </div>
+<div class="bento">
+<div class="c"><div class="n gt">12</div><div class="k">Projects built</div></div>
+<div class="c"><div class="n gt">150+</div><div class="k">Participants in a coding contest I ran</div></div>
+<div class="c"><div class="n gt">Top 30</div><div class="k">of 295+ teams, Acehack 4.0</div></div>
+<div class="c"><div class="n gt">Gold</div><div class="k">State 10m Air Rifle, 2025</div></div>
+<div class="c s2"><h3>Founder, MyDroneKart</h3><p>MSME-registered drone education and products startup with a live storefront and real transactions.</p></div>
+<div class="c s2"><h3>Cisco Networking Academy intern</h3><p>Led a campus security audit and designed a VLAN + Zero Trust redesign with DNS/ACL filtering.</p></div>
+</div>
 </div>
 
-<section id="pivot" class="reveal">
-  <div class="sec-head"><span class="sec-cmd"><span class="p">$</span> cat</span><span class="sec-title">security_track.log</span><span class="sec-line"></span></div>
-  <div class="pivot">
-    <div class="pivot-grid">
-      <div>
-        <h3>Building toward SOC Analyst</h3>
-        <p>Running a structured self-study track into cybersecurity — CompTIA Security+, Google Cybersecurity Certificate, and TryHackMe's SOC Level 1 path — while applying it directly to real systems I already build and run.</p>
-        <p>Long-term goal: an IoT Threat Detection Lab bridging my hardware background with SOC tooling — Suricata/Zeek and Splunk against simulated attacks — as a hands-on capstone rather than just certificates.</p>
-        <div class="progress-row">
-          <div class="progress-bar"><div class="progress-fill" style="width:55%;"></div></div>
-          <span class="progress-pct">55%</span>
-        </div>
-        <p style="font-size:11px;color:var(--muted);margin-top:4px;">roadmap progress · phase 2 of 4</p>
-      </div>
-      <div class="track-list">
-        <div class="track-item"><span class="track-mark">[01]</span><div><h4>Foundations</h4><p>CompTIA Security+ (SY0-701), Professor Messer coursework</p></div></div>
-        <div class="track-item"><span class="track-mark">[02]</span><div><h4>Applied Practice</h4><p>TryHackMe SOC Level 1, hands-on labs</p></div></div>
-        <div class="track-item"><span class="track-mark">[03]</span><div><h4>Tooling</h4><p>Splunk Core Certified User, SIEM workflows</p></div></div>
-        <div class="track-item"><span class="track-mark">[04]</span><div><h4>Prior Foundation</h4><p>Cisco Networking Academy cybersecurity internship (AICTE); campus project on VLANs, Zero Trust architecture, and DNS/ACL filtering</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills" class="reveal">
-  <div class="sec-head"><span class="sec-cmd"><span class="p">$</span> ls</span><span class="sec-title">technical_range/</span><span class="sec-line"></span></div>
-  <div class="skills-grid">
-    <div class="skill-card">
-      <h3>security</h3>
-      <div class="tags">
-        <span class="tag">SIEM</span><span class="tag">Splunk</span><span class="tag">TryHackMe</span>
-        <span class="tag">Security+</span><span class="tag">Zero Trust</span><span class="tag">VLANs</span><span class="tag">DNS/ACL Filtering</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <h3>languages</h3>
-      <div class="tags">
-        <span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span>
-        <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">C#</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <h3>frameworks</h3>
-      <div class="tags">
-        <span class="tag">Flutter</span><span class="tag">React.js</span><span class="tag">Next.js</span>
-        <span class="tag">Node.js</span><span class="tag">Firebase</span>
-      </div>
-    </div>
-    <div class="skill-card">
-      <h3>hardware_&_domains</h3>
-      <div class="tags">
-        <span class="tag">Raspberry Pi</span><span class="tag">Arduino</span><span class="tag">ESP32</span>
-        <span class="tag">OpenCV</span><span class="tag">AI/ML</span><span class="tag">IoT</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="projects" class="reveal">
-  <div class="sec-head"><span class="sec-cmd"><span class="p">$</span> ls</span><span class="sec-title">selected_work/</span><span class="sec-line"></span></div>
-  <p class="sec-note"><span class="p">#</span> engineering background applied to security — including MyDroneKart Pvt. Ltd., the MSME venture I founded, where I also apply security practices to production systems.</p>
-  <div class="projects-grid">
-
-    <div class="proj-card featured">
-      <div class="proj-top">
-        <div class="proj-file">./vaani-ai/</div>
-        <span class="status-pill status-dev">IN_DEV</span>
-      </div>
-      <h3>VaaniAI — Humanoid Robot</h3>
-      <p>Built entirely solo, with locally sourced parts and personal funds — no team, no lab, no sponsor. She sees, hears, speaks, recognises faces, tracks movement, and moves on a 4-wheel chassis inside a real human costume.</p>
-      <div class="mode-pills">
-        <span class="mode-pill">social_mode</span>
-        <span class="mode-pill">interview_mode — asks questions, scores answers, generates a feedback report</span>
-      </div>
-      <div class="proj-update"><b>latest:</b> resolved STT/camera resource-conflict bug, rebuilt ESP32 firmware for motor, ultrasonic and servo control, shipped animated tkinter face UI.</div>
-      <div class="spec-row">
-        <span class="spec">Python</span><span class="spec">Ollama LLM</span><span class="spec">ESP32</span><span class="spec">OpenCV</span><span class="spec">Whisper AI</span>
-      </div>
-      <div class="proj-links">
-        <a class="proj-link" href="https://github.com/Jageshwar01/VAANI-AI" target="_blank">git clone →</a>
-        <a class="proj-link" href="https://youtube.com/shorts/Ed..." target="_blank">./demo.mp4 →</a>
-      </div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-top"><div class="proj-file">./mydronekart-lms/</div><span class="status-pill status-live">LIVE</span></div>
-      <h3>MyDroneKart LMS</h3>
-      <p>Learning platform behind MyDroneKart's course offerings — tutor/admin dashboards, live class delivery, enrollment-to-certificate flow.</p>
-      <div class="proj-update"><b>latest:</b> role-based auth guards, Daily.co live classes, EmailJS notifications, hardened Firestore security rules, gold-themed certificate generator with batch issuing.</div>
-      <div class="spec-row"><span class="spec">React</span><span class="spec">TypeScript</span><span class="spec">Vite</span><span class="spec">Firebase</span></div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-top"><div class="proj-file">./shot-app/</div><span class="status-pill status-live">LIVE — PLAY STORE</span></div>
-      <h3>Shot — Shooting Tracker</h3>
-      <p>Cross-platform app for shooting-sports athletes to log match scores, track performance trends, and set training goals — used by real athletes, including from my own club.</p>
-      <div class="proj-update"><b>latest:</b> fixed Google Sign-In failure in production AAB builds via Play App Signing SHA fingerprints, cleared Data Safety & Content Rating review, shipped multi-page PDF report generator for 60-shot matches.</div>
-      <div class="spec-row"><span class="spec">Flutter</span><span class="spec">Dart</span><span class="spec">com.mydronekart.shot</span></div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-top"><div class="proj-file">./rfid-timing/</div><span class="status-pill status-dev">IN_DESIGN</span></div>
-      <h3>RFID Race Timing System</h3>
-      <p>Production-grade race timing system under MyDroneKart, engineered to scale from 500 to 5,000+ runners for real event organisers.</p>
-      <div class="proj-update"><b>latest:</b> finalised full cost budget across multiple design revisions, with category-level breakdowns for production build.</div>
-      <div class="spec-row"><span class="spec">RFID</span><span class="spec">Systems Design</span><span class="spec">Events at Scale</span></div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-top"><div class="proj-file">./agri-iot/</div><span class="status-pill status-live">LIVE</span></div>
-      <h3>AgriIoT — Smart Agriculture</h3>
-      <p>Full-stack IoT platform for real-time farm environmental monitoring, with moisture-based automated irrigation and a Flutter app for remote control and alerts.</p>
-      <div class="spec-row"><span class="spec">Flutter</span><span class="spec">IoT</span></div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-top"><div class="proj-file">./landmine-drone/</div><span class="status-pill status-field">ADVANCED_DEV</span></div>
-      <h3>Landmine Detection Drone</h3>
-      <p>Autonomous drone with metal-detection sensors for landmine identification — real-time GPS positioning and sensor fusion, logging exact target locations.</p>
-      <div class="spec-row"><span class="spec">Python</span><span class="spec">OpenCV</span></div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-top"><div class="proj-file">./target-machine/</div><span class="status-pill status-field">FIELD_TESTED</span></div>
-      <h3>Digital Target Machine</h3>
-      <p>Hardware + software system for 10m Air Rifle sport. A Raspberry Pi detects and measures bullet impact points in real time, replacing manual scoring entirely.</p>
-      <div class="spec-row"><span class="spec">C++</span><span class="spec">Raspberry Pi</span></div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-top"><div class="proj-file">./drone-delivery/</div><span class="status-pill status-dev">IN_DEV</span></div>
-      <h3>Drone-Based Home Delivery</h3>
-      <p>Autonomous delivery drone with intelligent route planning, payload management, and real-time GPS tracking for last-mile use cases.</p>
-      <div class="spec-row"><span class="spec">Python</span><span class="spec">GPS</span></div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-top"><div class="proj-file">./sat-image-ai/</div><span class="status-pill status-field">COMPLETE</span></div>
-      <h3>AI Satellite Image Analysis</h3>
-      <p>Extended a GPT vision model with multimodal capabilities for ISRO Earth Observation data — scientists query satellite images in natural language and get instant reports.</p>
-      <div class="spec-row"><span class="spec">Python</span><span class="spec">AI/ML</span><span class="spec">ISRO EO Data</span></div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-top"><div class="proj-file">./food-analytics/</div><span class="status-pill status-live">PUBLIC</span></div>
-      <h3>Food Production Analytics</h3>
-      <p>Interactive Power BI dashboard analysing global food production trends, with a full pipeline from raw data to resource-efficiency insights.</p>
-      <div class="spec-row"><span class="spec">Power BI</span><span class="spec">Python</span></div>
-    </div>
-
-  </div>
-</section>
-
-<section id="awards" class="reveal">
-  <div class="sec-head"><span class="sec-cmd"><span class="p">$</span> cat</span><span class="sec-title">certs_and_awards.log</span><span class="sec-line"></span></div>
-  <div class="cert-grid">
-    <div class="cert-card"><h3>Cybersecurity Essentials</h3><p>Cisco Networking Academy · AICTE Virtual Internship, 2025</p></div>
-    <div class="cert-card"><h3>Geodata Processing, Python & ML</h3><p>ISRO IIRS Program</p></div>
-    <div class="cert-card"><h3>Skill Development Programme</h3><p>C, C++, and Python</p></div>
-  </div>
-  <div class="awards-list">
-    <div class="award-item"><div class="award-medal">[GOLD]</div><div><h3>Gold Medal — State-Level 10m Air Rifle Championship</h3><p>Team Event · 2025 · Also National-Level Participant</p></div></div>
-    <div class="award-item"><div class="award-medal">[1ST]</div><div><h3>1st Place — RoboBrawl Robotics Event</h3><p>Tech-Pragati 2024</p></div></div>
-    <div class="award-item"><div class="award-medal">[TOP]</div><div><h3>Top 30 / 295+ Teams — Acehack 4.0 Hackathon</h3><p>800+ participants competing</p></div></div>
-    <div class="award-item"><div class="award-medal">[LEAD]</div><div><h3>IoT Head — Google Developer Group on Campus (GDG SBU)</h3><p>2024–2025 · Led IoT workshops, hackathons, and community events</p></div></div>
-    <div class="award-item"><div class="award-medal">[ORG]</div><div><h3>Student Coordinator — SBU Coding Club & AI/Robotics Club</h3><p>Organised a 150+ participant coding competition, 2024</p></div></div>
-  </div>
-</section>
-
-<section id="contact" class="reveal">
-  <div class="sec-head"><span class="sec-cmd"><span class="p">$</span> ./</span><span class="sec-title">connect.sh</span><span class="sec-line"></span></div>
-  <div class="contact-wrap">
-    <div class="contact-info">
-      <h3>open_connection()</h3>
-      <p>Open to engineering roles, collaborations, and conversations — whether it's software, hardware, or security.</p>
-      <div class="contact-links">
-        <a class="contact-link" href="mailto:Jageshwerkumar15@gmail.com"><span>@</span> Jageshwerkumar15@gmail.com</a>
-        <a class="contact-link" href="tel:+919955335977"><span>#</span> +91 99553 35977</a>
-        <a class="contact-link" href="https://github.com/Jageshwar01" target="_blank"><span>&gt;</span> github.com/Jageshwar01</a>
-        <a class="contact-link" href="https://www.linkedin.com/in/jageshwar-380b2b257/" target="_blank"><span>in</span> linkedin.com/in/jageshwar</a>
-      </div>
-    </div>
-    <div class="contact-form">
-      <div class="contact-grid">
-        <input type="text" placeholder="name" id="cname"/>
-        <input type="email" placeholder="email" id="cemail"/>
-        <textarea placeholder="message..." id="cmsg"></textarea>
-        <button class="send-btn" onclick="sendMail()">transmit_message()</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer><span class="p">$</span> Jageshwer Vishwakarma · Ranchi, Jharkhand, India · cybersecurity — aspiring SOC analyst</footer>
-
+<section id="security">
+<h2>Security track</h2>
+<p class="sub">A structured path into cybersecurity, applied to the systems I already build. Long-term goal: an IoT Threat Detection Lab using Suricata, Zeek and Splunk against simulated attacks, plus a home SOC lab in VirtualBox for log analysis and SIEM-style triage.</p>
+<div class="steps">
+<div class="c"><span>Done</span><h3>Cisco cybersecurity internship</h3><p>AICTE, Jun to Aug 2025. Network audit, Zero Trust design, written security policy.</p><span class="st live">Completed</span></div>
+<div class="c"><span>Phase 1</span><h3>Foundations</h3><p>CompTIA Security+ (SY0-701), Professor Messer, Google Cybersecurity Certificate.</p><span class="st dev">In progress</span></div>
+<div class="c"><span>Phase 2</span><h3>Applied practice</h3><p>TryHackMe SOC Level 1 and the home SOC lab.</p><span class="st dev">In progress</span></div>
+<div class="c"><span>Phase 3</span><h3>Tooling</h3><p>Splunk Core Certified User and SIEM workflows.</p><span class="st info">Next</span></div>
 </div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<p class="sub">Robotics, drones, IoT and full-stack products, several live with real users.</p>
+<div class="f" id="f"></div>
+<div id="pg"></div>
+</section>
+
+<section id="skills">
+<h2>Technical range</h2>
+<p class="sub">Network defence, embedded firmware and production web apps.</p>
+<div class="sk">
+<div class="c"><h3>Security</h3><span class="tag">SIEM</span><span class="tag">Splunk</span><span class="tag">Sentinel</span><span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">Zero Trust</span><span class="tag">VLANs</span><span class="tag">DNS/ACL</span></div>
+<div class="c"><h3>Languages</h3><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">C#</span></div>
+<div class="c"><h3>Frameworks</h3><span class="tag">Flutter</span><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Firebase</span></div>
+<div class="c"><h3>Hardware and AI</h3><span class="tag">Raspberry Pi</span><span class="tag">Arduino</span><span class="tag">ESP32</span><span class="tag">OpenCV</span><span class="tag">AI/ML</span><span class="tag">IoT</span></div>
+</div>
+</section>
+
+<section id="wins">
+<h2>Achievements and leadership</h2>
+<p class="sub">Competitions, certifications and the communities I help run.</p>
+<div class="two">
+<div class="c"><h4>Achievements</h4>
+<div class="row"><b>Gold, State 10m Air Rifle Championship</b><span>Team event, 2025. National-level participant.</span></div>
+<div class="row"><b>Gold and Bronze, District 10m Air Rifle Championship</b><span>2026</span></div>
+<div class="row"><b>1st place, RoboBrawl robotics</b><span>Tech-Pragati 2024</span></div>
+<div class="row"><b>Top 30 of 295+ teams, Acehack 4.0</b><span>800+ participants, 2025</span></div></div>
+<div class="c"><h4>Leadership</h4>
+<div class="row"><b>IoT Head, GDG on Campus SBU</b><span>IoT workshops, hackathons and events.</span></div>
+<div class="row"><b>Student President, SBU AIRobotics Club</b><span>Robotics and AI projects and events.</span></div>
+<div class="row"><b>Student Coordinator, SBU Coding Club</b><span>Ran a Web Dev and DSA contest, 150+ participants.</span></div>
+<div class="row"><b>Media head lead, Nexjyoti Education Foundation</b><span>Plans the media team's content calendar.</span></div>
+<div class="row"><b>Bootcamp instructor</b><span>6-day HTML, CSS and JavaScript course for grades 10 to 12 and college students.</span></div></div>
+<div class="c s2" style="grid-column:1/-1"><h4>Certifications</h4>
+<span class="tag">Cybersecurity Essentials, Cisco / AICTE 2025</span><span class="tag">Intro to Cybersecurity, Cisco</span><span class="tag">Python Essentials 1, Cisco</span><span class="tag">Geodata Processing with Python and ML, ISRO IIRS</span><span class="tag">C, C++, Python Skill Development, SBU</span></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Let's talk</h2>
+<p class="sub">Open to engineering roles, collaborations and conversations across software, hardware and security.</p>
+<div class="ct">
+<div class="c">
+<a class="ln" href="mailto:Jageshwerkumar15@gmail.com"><span>Email</span>Jageshwerkumar15@gmail.com</a>
+<a class="ln" href="tel:+919955335977"><span>Phone</span>+91 99553 35977</a>
+<a class="ln" href="https://github.com/Jageshwar01" target="_blank" rel="noopener"><span>GitHub</span>Jageshwar01</a>
+<a class="ln" href="https://www.linkedin.com/in/jageshwar-380b2b257/" target="_blank" rel="noopener"><span>LinkedIn</span>jageshwar</a></div>
+<form class="c" onsubmit="sm(event)">
+<input id="cn" placeholder="Your name" aria-label="Your name" required>
+<input id="ce" type="email" placeholder="Your email" aria-label="Your email" required>
+<textarea id="cm" placeholder="Your message" aria-label="Your message" required></textarea>
+<button class="btn p" type="submit">Send message</button></form>
+</div>
+</section>
+</main>
+<footer>Jageshwer Vishwakarma · Ranchi, Jharkhand, India</footer>
 
 <script>
-function sendMail(){
-  var name=document.getElementById('cname').value;
-  var email=document.getElementById('cemail').value;
-  var msg=document.getElementById('cmsg').value;
-  if(!name||!email||!msg){alert('Please fill all fields.');return;}
-  var mailto='mailto:Jageshwerkumar15@gmail.com?subject=Portfolio Contact from '+encodeURIComponent(name)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\nMessage:\n'+msg);
-  window.location.href=mailto;
-}
-
-/* boot log typing sequence */
-const bootLines=[
-  {t:'> establishing secure session...',c:''},
-  {t:'> loading identity profile...  [OK]',c:'ok'},
-  {t:'> role: cybersecurity — SOC analyst track  [OK]',c:'ok'},
-  {t:'> background: systems + hardware engineer  [OK]',c:'ok'},
-  {t:'> clearance: open_to_work  [WARN: seeking role]',c:'warn'},
-];
-const logEl=document.getElementById('bootLog');
-let li=0;
-function typeLine(){
-  if(li>=bootLines.length) return;
-  const {t,c}=bootLines[li];
-  const div=document.createElement('div');
-  if(c) div.className=c;
-  logEl.appendChild(div);
-  let ci=0;
-  const iv=setInterval(()=>{
-    div.textContent=t.slice(0,ci+1);
-    ci++;
-    if(ci>=t.length){ clearInterval(iv); li++; setTimeout(typeLine,150); }
-  },14);
-}
-typeLine();
-
-/* matrix rain */
-const canvas=document.getElementById('matrix');
-const ctx=canvas.getContext('2d');
-function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
-resize();
-window.addEventListener('resize',resize);
-const chars='01アイウエオカキクケコサシスセソ$#&%';
-const fontSize=14;
-let columns=Math.floor(canvas.width/fontSize);
-let drops=new Array(columns).fill(1);
-function draw(){
-  ctx.fillStyle='rgba(5,7,6,0.06)';
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle='#39ff9c';
-  ctx.font=fontSize+'px monospace';
-  for(let i=0;i<drops.length;i++){
-    const text=chars[Math.floor(Math.random()*chars.length)];
-    ctx.fillText(text,i*fontSize,drops[i]*fontSize);
-    if(drops[i]*fontSize>canvas.height && Math.random()>0.975) drops[i]=0;
-    drops[i]++;
-  }
-}
-setInterval(draw,55);
-
-/* scroll reveal */
-const revealEls=document.querySelectorAll('.reveal');
-const io=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-},{threshold:0.1});
-revealEls.forEach(el=>io.observe(el));
+const P=[
+{n:"VaaniAI, humanoid robot",c:"Robotics",s:"In development",k:"dev",big:1,d:"Built solo with local parts and personal funds. Sees, hears, speaks, recognises faces and moves on a 4-wheel chassis inside a human costume. Social mode plus an interview mode that asks questions, scores answers and writes a feedback report.",u:"Fixed an STT/camera resource conflict, rebuilt ESP32 firmware for motor, ultrasonic and servo control, shipped an animated face UI.",t:["Python","Ollama LLM","ESP32","OpenCV","Whisper AI"],l:[["Source","https://github.com/Jageshwar01/VAANI-AI"],["Demo","https://youtube.com/shorts/Ed..."]]},
+{n:"MyDroneKart LMS",c:"Web",s:"Live",k:"live",d:"Learning platform for MyDroneKart's courses: tutor and admin dashboards, live classes, enrollment-to-certificate flow.",u:"Role-based auth guards, Daily.co live classes, hardened Firestore rules, batch certificates.",t:["React","TypeScript","Vite","Firebase"]},
+{n:"Shot, shooting tracker",c:"Web",s:"Live on Play Store",k:"live",d:"App for shooting athletes to log scores, track trends and set goals. Used by real athletes.",u:"Fixed production Google Sign-In, cleared Play review, shipped 60-shot PDF reports.",t:["Flutter","Dart"]},
+{n:"RFID race timing system",c:"IoT",s:"In design",k:"dev",d:"Production timing system under MyDroneKart, built to scale from 500 to 5,000+ runners.",u:"Finalised the full cost budget across design revisions.",t:["RFID","Systems design"]},
+{n:"AgriIoT, smart agriculture",c:"IoT",s:"Live",k:"live",d:"Real-time farm monitoring with moisture-based automated irrigation and a Flutter app for control and alerts. Used by real farmers.",t:["Flutter","IoT"]},
+{n:"Digital target machine",c:"IoT",s:"Field tested",k:"info",d:"A Raspberry Pi detects and measures bullet impacts in real time for 10m Air Rifle, replacing manual scoring.",t:["C++","Raspberry Pi"]},
+{n:"Landmine detection drone",c:"Robotics",s:"Advanced dev",k:"info",d:"Autonomous drone with metal-detection sensors, GPS and sensor fusion that logs exact target locations.",t:["Python","OpenCV"]},
+{n:"Drone home delivery",c:"Robotics",s:"In development",k:"dev",d:"Autonomous delivery drone with route planning, payload management and live GPS tracking.",t:["Python","GPS"]},
+{n:"Raspberry Pi selfie booth",c:"IoT",s:"In development",k:"dev",d:"Mall booth: scan a QR code, see the live camera on the booth display and capture from your phone. Uploads straight to Firebase with offline queuing.",t:["Pi Zero W","Flask","Firebase"]},
+{n:"AI satellite image analysis",c:"AI",s:"Complete",k:"info",d:"Extended a GPT vision model for ISRO Earth Observation data so scientists can query images in plain language.",t:["Python","AI/ML","ISRO"]},
+{n:"Food production analytics",c:"AI",s:"Public",k:"live",d:"Power BI dashboard on global food production, from raw data to resource-efficiency insights.",t:["Power BI","Python"]},
+{n:"AREG SDK, open source",c:"Web",s:"Contributing",k:"info",d:"Contributing to the AREG SDK using the full fork, branch and PR workflow with DCO-signed commits.",t:["C++","Git"]}];
+const cats=["All",...new Set(P.map(p=>p.c))],F=document.getElementById("f"),G=document.getElementById("pg");
+function show(c){F.innerHTML=cats.map(x=>`<button class="${x==c?"on":""}" onclick="show('${x}')">${x}</button>`).join("");
+G.innerHTML=P.filter(p=>c=="All"||p.c==c).map(p=>`<article class="c${p.big&&c=="All"?" big":""}"><div class="top"><h3>${p.n}</h3><span class="st ${p.k}">${p.s}</span></div><p>${p.d}</p>${p.u?`<div class="up"><b>Latest:</b> ${p.u}</div>`:""}<div class="tg2">${p.t.map(t=>`<span class="tag">${t}</span>`).join("")}</div>${p.l?`<div style="margin-top:8px">${p.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div>`:""}</article>`).join("")}
+show("All");
+document.addEventListener("pointermove",e=>{const c=e.target.closest(".c");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}});
+const tg=document.getElementById("tg"),h=document.documentElement;
+tg.onclick=()=>{const d=h.dataset.theme=="dark";h.dataset.theme=d?"light":"dark";tg.textContent=d?"☾":"☀"};
+function sm(e){e.preventDefault();const n=cn.value,m=ce.value,g=cm.value;location.href="mailto:Jageshwerkumar15@gmail.com?subject="+encodeURIComponent("Portfolio contact from "+n)+"&body="+encodeURIComponent("Name: "+n+"\nEmail: "+m+"\n\n"+g)}
 </script>
 </body>
 </html>
